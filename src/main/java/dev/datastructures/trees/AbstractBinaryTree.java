@@ -20,4 +20,19 @@ public abstract class AbstractBinaryTree<E> extends AbstractTree<E> implements B
 
         return left(parent(p));
     }
+
+    @Override
+    public int numChildren(Position<E> p) throws IllegalArgumentException {
+        int count = 0;
+
+        if(left(p) != null) {
+            count++;
+        }
+
+        if(right(p) != null) {
+            count++;
+        }
+
+        return count;
+    }
 }
