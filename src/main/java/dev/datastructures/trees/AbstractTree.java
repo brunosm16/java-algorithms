@@ -50,4 +50,15 @@ public abstract class AbstractTree<E> implements Tree<E> {
 
         return height;
     }
+
+    private int height(Position<E> p) {
+        // Base case is 0 when node is external.
+        int height = 0;
+
+        for(Position<E> pos : positions()) {
+            height = Math.max(height, 1 + height(pos));
+        }
+
+        return height;
+    }
 }
