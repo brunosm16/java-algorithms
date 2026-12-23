@@ -37,7 +37,7 @@ public abstract class AbstractTree<E> implements Tree<E> {
     }
 
     /**
-     * Takes the maximum of depths in a tree, this is ot a good approach,
+     * Takes the maximum of depths in a tree, this is a good approach,
      * since at the worst-case the execution is quadratic.
      */
     private int heightBad() {
