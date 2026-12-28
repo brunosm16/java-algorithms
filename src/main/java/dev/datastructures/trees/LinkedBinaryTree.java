@@ -1,0 +1,93 @@
+package dev.datastructures.trees;
+
+import dev.list.Position;
+
+import java.util.Iterator;
+
+public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
+    protected static class Node<E> implements Position<E> {
+        private E element;
+        private Node<E> left;
+        private Node<E> right;
+        private Node<E> parent;
+
+        public Node(E el, Node<E> above, Node<E> leftChild, Node<E> rightChild) {
+            element = el;
+            above = parent;
+            left = leftChild;
+            right = rightChild;
+        }
+
+        @Override
+        public E getElement() throws IllegalStateException {
+            return element;
+        }
+
+        public void setElement(E element) {
+            this.element = element;
+        }
+
+        public Node<E> getParent() {
+            return parent;
+        }
+
+        public void setParent(Node<E> parent) {
+            this.parent = parent;
+        }
+
+        public Node<E> getLeft() {
+            return left;
+        }
+
+        public void setLeft(Node<E> left) {
+            this.left = left;
+        }
+
+        public Node<E> getRight() {
+            return right;
+        }
+
+        public void setRight(Node<E> right) {
+            this.right = right;
+        }
+
+        protected Node<E> createNode(E e, Node<E> parent, Node<E> left, Node<E> right) {
+            return new Node<>(e, parent, left, right);
+        }
+    }
+
+    @Override
+    public Position<E> left(Position<E> p) throws IllegalArgumentException {
+        return null;
+    }
+
+    @Override
+    public Position<E> right(Position<E> p) throws IllegalArgumentException {
+        return null;
+    }
+
+    @Override
+    public Position<E> root() {
+        return null;
+    }
+
+    @Override
+    public Position<E> parent(Position<E> p) throws IllegalArgumentException {
+        return null;
+    }
+
+    @Override
+    public int size() {
+        return 0;
+    }
+
+    @Override
+    public Iterator<E> iterator() {
+        return null;
+    }
+
+    @Override
+    public Iterable<Position<E>> positions() {
+        return null;
+    }
+}
