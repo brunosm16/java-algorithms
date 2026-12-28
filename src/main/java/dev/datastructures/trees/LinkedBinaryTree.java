@@ -78,6 +78,7 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
         return node;
     }
 
+
     @Override
     public Position<E> left(Position<E> p) throws IllegalArgumentException {
         return null;
@@ -88,19 +89,22 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
         return null;
     }
 
+    // TODO: Create unit tests
     @Override
     public Position<E> root() {
-        return null;
+        return root;
     }
 
     @Override
     public Position<E> parent(Position<E> p) throws IllegalArgumentException {
-        return null;
+        Node<E> node = validate(p);
+        return node.getParent();
     }
 
+    // TODO: Create unit tests
     @Override
     public int size() {
-        return 0;
+        return size;
     }
 
     @Override
