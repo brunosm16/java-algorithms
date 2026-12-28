@@ -56,6 +56,28 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
         }
     }
 
+    protected Node<E> root = null;
+
+    private int size = 0;
+
+    public LinkedBinaryTree() {
+    }
+
+    public Node<E> validate(Position<E> pos) throws IllegalArgumentException {
+        if (!(pos instanceof Node)) {
+            throw new IllegalArgumentException("Invalid position type.");
+        }
+
+        Node<E> node = (Node<E>) pos;
+
+        // Defunct node, marked as deleted.
+        if (node.getParent() == node) {
+            throw new IllegalArgumentException("Position is not longer available in the tree");
+        }
+
+        return node;
+    }
+
     @Override
     public Position<E> left(Position<E> p) throws IllegalArgumentException {
         return null;
