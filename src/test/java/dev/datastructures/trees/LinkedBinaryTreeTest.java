@@ -104,4 +104,64 @@ class LinkedBinaryTreeTest {
 
         assertSame(parent, tree.parent(child));
     }
+
+    @Test
+    void leftReturnsNullForLeaf() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        LinkedBinaryTree.Node<String> leaf = new LinkedBinaryTree.Node<>("leaf", null, null, null);
+
+        assertNull(tree.left(leaf));
+    }
+
+    @Test
+    void leftReturnsNullWhenOnlyRightChildExists() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        LinkedBinaryTree.Node<String> right = new LinkedBinaryTree.Node<>("right", null, null, null);
+        LinkedBinaryTree.Node<String> node = new LinkedBinaryTree.Node<>("parent", null, null, right);
+        right.setParent(node);
+
+        assertNull(tree.left(node));
+    }
+
+    @Test
+    void leftReturnsSameLeftChildWhenBothChildrenExist() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        LinkedBinaryTree.Node<String> left = new LinkedBinaryTree.Node<>("left", null, null, null);
+        LinkedBinaryTree.Node<String> right = new LinkedBinaryTree.Node<>("right", null, null, null);
+        LinkedBinaryTree.Node<String> node = new LinkedBinaryTree.Node<>("parent", null, left, right);
+        left.setParent(node);
+        right.setParent(node);
+
+        assertSame(left, tree.left(node));
+    }
+
+    @Test
+    void rightReturnsNullForLeaf() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        LinkedBinaryTree.Node<String> leaf = new LinkedBinaryTree.Node<>("leaf", null, null, null);
+
+        assertNull(tree.right(leaf));
+    }
+
+    @Test
+    void rightReturnsNullWhenOnlyLeftChildExists() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        LinkedBinaryTree.Node<String> left = new LinkedBinaryTree.Node<>("left", null, null, null);
+        LinkedBinaryTree.Node<String> node = new LinkedBinaryTree.Node<>("parent", null, left, null);
+        left.setParent(node);
+
+        assertNull(tree.right(node));
+    }
+
+    @Test
+    void rightReturnsSameRightChildWhenBothChildrenExist() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        LinkedBinaryTree.Node<String> left = new LinkedBinaryTree.Node<>("left", null, null, null);
+        LinkedBinaryTree.Node<String> right = new LinkedBinaryTree.Node<>("right", null, null, null);
+        LinkedBinaryTree.Node<String> node = new LinkedBinaryTree.Node<>("parent", null, left, right);
+        left.setParent(node);
+        right.setParent(node);
+
+        assertSame(right, tree.right(node));
+    }
 }

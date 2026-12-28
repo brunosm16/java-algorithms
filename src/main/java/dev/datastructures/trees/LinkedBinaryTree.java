@@ -81,12 +81,14 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
 
     @Override
     public Position<E> left(Position<E> p) throws IllegalArgumentException {
-        return null;
+        Node<E> node = validate(p);
+        return node.getLeft();
     }
 
     @Override
     public Position<E> right(Position<E> p) throws IllegalArgumentException {
-        return null;
+        Node<E> node = validate(p);
+        return node.getRight();
     }
 
     // TODO: Create unit tests
