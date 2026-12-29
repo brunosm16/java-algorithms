@@ -127,4 +127,20 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
 
         return root;
     }
+
+    public Position<E> addLeft(Position<E> p, E element) throws IllegalStateException {
+        Node<E> parent = validate(p);
+
+        if(parent.getLeft() != null) {
+            throw new IllegalStateException("Position p already has a left child");
+        }
+
+        Node<E> newNode = new Node<>(element, parent, null, null);
+
+        parent.setLeft(newNode);
+
+        size++;
+
+        return newNode;
+    }
 }

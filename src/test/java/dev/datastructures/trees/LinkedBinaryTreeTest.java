@@ -213,4 +213,80 @@ class LinkedBinaryTreeTest {
         assertNull(tree.left(original));
         assertNull(tree.right(original));
     }
+
+    @Test
+    void addLeftReturnsNewChildAndIncrementsSize() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        int originalSize = tree.size();
+
+        Position<String> child = tree.addLeft(root, "left");
+
+        assertSame(child, tree.left(root));
+        assertSame(root, tree.parent(child));
+        assertSame(root, tree.root());
+        assertEquals("left", child.getElement());
+        assertEquals(originalSize + 1, tree.size());
+        assertNull(tree.left(child));
+        assertNull(tree.right(child));
+        assertNull(tree.right(root));
+    }
+
+    @Test
+    void addLeftAcceptsNullElement() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        int originalSize = tree.size();
+
+        Position<String> child = tree.addLeft(root, null);
+
+        assertSame(child, tree.left(root));
+        assertSame(root, tree.parent(child));
+        assertNull(child.getElement());
+        assertEquals(originalSize + 1, tree.size());
+        assertNull(tree.left(child));
+        assertNull(tree.right(child));
+    }
+
+    @Test
+    void addLeftToNonRootNodePreservesExistingRightChild() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        LinkedBinaryTree.Node<String> parent = tree.validate(tree.addLeft(root, "parent"));
+        LinkedBinaryTree.Node<String> right = new LinkedBinaryTree.Node<>("right", parent, null, null);
+        parent.setRight(right);
+        int originalSize = tree.size();
+
+        Position<String> child = tree.addLeft(parent, "left");
+
+        assertSame(child, tree.left(parent));
+        assertSame(parent, tree.parent(child));
+        assertSame(right, tree.right(parent));
+        assertSame(parent, tree.parent(right));
+        assertSame(parent, tree.left(root));
+        assertSame(root, tree.root());
+        assertEquals("left", child.getElement());
+        assertEquals(originalSize + 1, tree.size());
+    }
+
+    @Test
+    void addLeftRejectsExistingLeftChildWithoutChangingTree() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> original = tree.addLeft(root, null);
+        int originalSize = tree.size();
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class, () -> tree.addLeft(root, "replacement"));
+
+        assertEquals("Position p already has a left child", exception.getMessage());
+        assertSame(original, tree.left(root));
+        assertSame(root, tree.parent(original));
+        assertSame(root, tree.root());
+        assertNull(original.getElement());
+        assertEquals(originalSize, tree.size());
+        assertNull(tree.left(original));
+        assertNull(tree.right(original));
+        assertNull(tree.right(root));
+    }
 }
