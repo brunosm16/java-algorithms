@@ -11,9 +11,9 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
         private Node<E> right;
         private Node<E> parent;
 
-        public Node(E el, Node<E> above, Node<E> leftChild, Node<E> rightChild) {
+        public Node(E el, Node<E> parentNode, Node<E> leftChild, Node<E> rightChild) {
             element = el;
-            above = parent;
+            parent = parentNode;
             left = leftChild;
             right = rightChild;
         }
@@ -63,12 +63,10 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
     public LinkedBinaryTree() {
     }
 
-    public Node<E> validate(Position<E> pos) throws IllegalArgumentException {
-        if (!(pos instanceof Node)) {
+    protected Node<E> validate(Position<E> pos) throws IllegalArgumentException {
+        if (!(pos instanceof Node<E> node)) {
             throw new IllegalArgumentException("Invalid position type.");
         }
-
-        Node<E> node = (Node<E>) pos;
 
         // Defunct node, marked as deleted.
         if (node.getParent() == node) {
@@ -117,5 +115,16 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
     @Override
     public Iterable<Position<E>> positions() {
         return null;
+    }
+
+    public Position<E> addRoot(E element) throws IllegalStateException {
+        if(isEmpty()) {
+            throw new IllegalStateException("Tree is not empty, root cannot be added.");
+        }
+
+        root = new Node<>(element, null, null, null);
+        size = 1;
+
+        return root;
     }
 }

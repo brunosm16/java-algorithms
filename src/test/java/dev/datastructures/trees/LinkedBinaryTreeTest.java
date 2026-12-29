@@ -4,6 +4,7 @@ import dev.list.Position;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -163,5 +164,53 @@ class LinkedBinaryTreeTest {
         right.setParent(node);
 
         assertSame(right, tree.right(node));
+    }
+
+    @Test
+    void addRootToEmptyTreeReturnsRootAndSetsSizeToOne() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+
+        Position<String> root = tree.addRoot("root");
+
+        assertSame(root, tree.root());
+        assertEquals("root", root.getElement());
+        assertEquals(1, tree.size());
+        assertFalse(tree.isEmpty());
+        assertNull(tree.parent(root));
+        assertNull(tree.left(root));
+        assertNull(tree.right(root));
+    }
+
+    @Test
+    void addRootAcceptsNullElement() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+
+        Position<String> root = tree.addRoot(null);
+
+        assertSame(root, tree.root());
+        assertNull(root.getElement());
+        assertEquals(1, tree.size());
+        assertFalse(tree.isEmpty());
+        assertNull(tree.parent(root));
+        assertNull(tree.left(root));
+        assertNull(tree.right(root));
+    }
+
+    @Test
+    void addRootRejectsNonEmptyTreeWithoutChangingRootOrSize() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> original = tree.addRoot("original");
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class, () -> tree.addRoot("replacement"));
+
+        assertEquals("Tree is not empty, root cannot be added.", exception.getMessage());
+        assertSame(original, tree.root());
+        assertEquals("original", original.getElement());
+        assertEquals(1, tree.size());
+        assertFalse(tree.isEmpty());
+        assertNull(tree.parent(original));
+        assertNull(tree.left(original));
+        assertNull(tree.right(original));
     }
 }
