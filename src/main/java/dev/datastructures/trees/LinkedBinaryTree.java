@@ -143,4 +143,54 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
 
         return newNode;
     }
+
+    public Position<E> addRight(Position<E> p, E element) throws IllegalStateException {
+        Node<E> parent = validate(p);
+
+        if(parent.getRight() != null) {
+            throw new IllegalStateException("Position p already has a right child");
+        }
+
+        Node<E> newNode = new Node<>(element, parent, null, null);
+
+        parent.setRight(newNode);
+
+        size++;
+
+        return newNode;
+    }
+
+    public E set(Position<E> p, E el) {
+        Node<E> elementNode = validate(p);
+
+        E replaced = elementNode.getElement();
+
+        elementNode.setElement(el);
+
+        return replaced;
+    }
+
+    public void attach(LinkedBinaryTree<E> t1, LinkedBinaryTree<E> t2, Position<E> p) throws IllegalStateException {
+        Node<E> parent = validate(p);
+
+        if(isInternal(parent)) {
+            throw new IllegalStateException("Node to attach must be a leaf.");
+        }
+
+        size += t1.size() + t2.size();
+
+        if(!t1.isEmpty()) {
+            t1.root.setParent(parent);
+            parent.setLeft(t1.root);
+            t1.root = null;
+            t1.size = 0;
+        }
+
+        if(!t2.isEmpty()) {
+            t2.root.setParent(parent);
+            parent.setRight(t2.root);
+            t2.root = null;
+            t2.size = 0;
+        }
+    }
 }
