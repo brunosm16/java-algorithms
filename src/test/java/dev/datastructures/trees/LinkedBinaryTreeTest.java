@@ -590,4 +590,272 @@ class LinkedBinaryTreeTest {
         assertNull(rightTree.parent(rightRoot));
         assertEquals(1, rightTree.size());
     }
+
+    @Test
+    void removeOnlyRootReturnsElementAndEmptiesTree() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+
+        assertEquals("root", tree.remove(root));
+
+        assertNull(tree.root());
+        assertEquals(0, tree.size());
+        assertTrue(tree.isEmpty());
+    }
+
+    @Test
+    void removeLeftLeafDisconnectsItAndPreservesRightSibling() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> left = tree.addLeft(root, "left");
+        Position<String> right = tree.addRight(root, "right");
+
+        assertEquals("left", tree.remove(left));
+
+        assertSame(root, tree.root());
+        assertNull(tree.left(root));
+        assertSame(right, tree.right(root));
+        assertSame(root, tree.parent(right));
+        assertEquals(2, tree.size());
+        assertFalse(tree.isEmpty());
+    }
+
+    @Test
+    void removeRightLeafDisconnectsItAndPreservesLeftSibling() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> left = tree.addLeft(root, "left");
+        Position<String> right = tree.addRight(root, "right");
+
+        assertEquals("right", tree.remove(right));
+
+        assertSame(root, tree.root());
+        assertNull(tree.right(root));
+        assertSame(left, tree.left(root));
+        assertSame(root, tree.parent(left));
+        assertEquals(2, tree.size());
+        assertFalse(tree.isEmpty());
+    }
+
+    @Test
+    void removeRootWithLeftChildPromotesChildAndPreservesSubtree() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> child = tree.addLeft(root, "child");
+        Position<String> grandchild = tree.addLeft(child, "grandchild");
+
+        assertEquals("root", tree.remove(root));
+
+        assertSame(child, tree.root());
+        assertNull(tree.parent(child));
+        assertSame(grandchild, tree.left(child));
+        assertSame(child, tree.parent(grandchild));
+        assertNull(tree.right(child));
+        assertEquals(2, tree.size());
+    }
+
+    @Test
+    void removeRootWithRightChildPromotesChildAndPreservesSubtree() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> child = tree.addRight(root, "child");
+        Position<String> grandchild = tree.addLeft(child, "grandchild");
+
+        assertEquals("root", tree.remove(root));
+
+        assertSame(child, tree.root());
+        assertNull(tree.parent(child));
+        assertSame(grandchild, tree.left(child));
+        assertSame(child, tree.parent(grandchild));
+        assertNull(tree.right(child));
+        assertEquals(2, tree.size());
+    }
+
+    @Test
+    void removeLeftNodeWithLeftChildReconnectsChildAndPreservesSibling() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> removed = tree.addLeft(root, "removed");
+        Position<String> sibling = tree.addRight(root, "sibling");
+        Position<String> child = tree.addLeft(removed, "child");
+        Position<String> grandchild = tree.addRight(child, "grandchild");
+
+        assertEquals("removed", tree.remove(removed));
+
+        assertSame(root, tree.root());
+        assertSame(child, tree.left(root));
+        assertSame(root, tree.parent(child));
+        assertSame(sibling, tree.right(root));
+        assertSame(root, tree.parent(sibling));
+        assertSame(grandchild, tree.right(child));
+        assertSame(child, tree.parent(grandchild));
+        assertEquals(4, tree.size());
+    }
+
+    @Test
+    void removeLeftNodeWithRightChildReconnectsChildAndPreservesSibling() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> removed = tree.addLeft(root, "removed");
+        Position<String> sibling = tree.addRight(root, "sibling");
+        Position<String> child = tree.addRight(removed, "child");
+        Position<String> grandchild = tree.addRight(child, "grandchild");
+
+        assertEquals("removed", tree.remove(removed));
+
+        assertSame(root, tree.root());
+        assertSame(child, tree.left(root));
+        assertSame(root, tree.parent(child));
+        assertSame(sibling, tree.right(root));
+        assertSame(root, tree.parent(sibling));
+        assertSame(grandchild, tree.right(child));
+        assertSame(child, tree.parent(grandchild));
+        assertEquals(4, tree.size());
+    }
+
+    @Test
+    void removeRightNodeWithLeftChildReconnectsChildAndPreservesSibling() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> removed = tree.addRight(root, "removed");
+        Position<String> sibling = tree.addLeft(root, "sibling");
+        Position<String> child = tree.addLeft(removed, "child");
+        Position<String> grandchild = tree.addRight(child, "grandchild");
+
+        assertEquals("removed", tree.remove(removed));
+
+        assertSame(root, tree.root());
+        assertSame(child, tree.right(root));
+        assertSame(root, tree.parent(child));
+        assertSame(sibling, tree.left(root));
+        assertSame(root, tree.parent(sibling));
+        assertSame(grandchild, tree.right(child));
+        assertSame(child, tree.parent(grandchild));
+        assertEquals(4, tree.size());
+    }
+
+    @Test
+    void removeRightNodeWithRightChildReconnectsChildAndPreservesSibling() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> removed = tree.addRight(root, "removed");
+        Position<String> sibling = tree.addLeft(root, "sibling");
+        Position<String> child = tree.addRight(removed, "child");
+        Position<String> grandchild = tree.addRight(child, "grandchild");
+
+        assertEquals("removed", tree.remove(removed));
+
+        assertSame(root, tree.root());
+        assertSame(child, tree.right(root));
+        assertSame(root, tree.parent(child));
+        assertSame(sibling, tree.left(root));
+        assertSame(root, tree.parent(sibling));
+        assertSame(grandchild, tree.right(child));
+        assertSame(child, tree.parent(grandchild));
+        assertEquals(4, tree.size());
+    }
+
+    @Test
+    void removeRootWithTwoChildrenLeavesTreeUnchanged() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> left = tree.addLeft(root, "left");
+        Position<String> right = tree.addRight(root, "right");
+        int originalSize = tree.size();
+
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> tree.remove(root));
+
+        assertEquals("Node has two children cannot be removed", exception.getMessage());
+        assertSame(root, tree.root());
+        assertEquals("root", root.getElement());
+        assertSame(left, tree.left(root));
+        assertSame(right, tree.right(root));
+        assertSame(root, tree.parent(left));
+        assertSame(root, tree.parent(right));
+        assertNull(tree.parent(root));
+        assertEquals(originalSize, tree.size());
+    }
+
+    @Test
+    void removeNonRootNodeWithTwoChildrenLeavesTreeUnchanged() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> node = tree.addLeft(root, "node");
+        Position<String> left = tree.addLeft(node, "left");
+        Position<String> right = tree.addRight(node, "right");
+        int originalSize = tree.size();
+
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> tree.remove(node));
+
+        assertEquals("Node has two children cannot be removed", exception.getMessage());
+        assertSame(root, tree.root());
+        assertEquals("node", node.getElement());
+        assertSame(left, tree.left(node));
+        assertSame(right, tree.right(node));
+        assertSame(node, tree.parent(left));
+        assertSame(node, tree.parent(right));
+        assertSame(root, tree.parent(node));
+        assertSame(node, tree.left(root));
+        assertEquals(originalSize, tree.size());
+    }
+
+    @Test
+    void removeReturnsNullForNullElement() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> leaf = tree.addLeft(root, null);
+
+        assertNull(tree.remove(leaf));
+
+        assertSame(root, tree.root());
+        assertNull(tree.left(root));
+        assertEquals(1, tree.size());
+    }
+
+    @Test
+    void removeInvalidatesPositionAndRejectsRepeatedRemovalWithoutChangingTree() {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+        Position<String> removed = tree.addLeft(root, "removed");
+
+        tree.remove(removed);
+
+        assertThrows(IllegalArgumentException.class, () -> tree.remove(removed));
+        assertThrows(IllegalArgumentException.class, () -> tree.validate(removed));
+        assertSame(root, tree.root());
+        assertNull(tree.left(root));
+        assertEquals(1, tree.size());
+    }
+
+    @Test
+    void removeRejectsNullPositionWithoutChangingTree() {
+        assertRemoveRejectsInvalidPosition(null);
+    }
+
+    @Test
+    void removeRejectsPositionThatIsNotATreeNodeWithoutChangingTree() {
+        assertRemoveRejectsInvalidPosition(() -> "outside");
+    }
+
+    @Test
+    void removeRejectsDefunctNodeWithoutChangingTree() {
+        LinkedBinaryTree.Node<String> removed = new LinkedBinaryTree.Node<>("removed", null, null, null);
+        removed.setParent(removed);
+
+        assertRemoveRejectsInvalidPosition(removed);
+    }
+
+    private void assertRemoveRejectsInvalidPosition(Position<String> position) {
+        LinkedBinaryTree<String> tree = new LinkedBinaryTree<>();
+        Position<String> root = tree.addRoot("root");
+
+        assertThrows(IllegalArgumentException.class, () -> tree.remove(position));
+
+        assertSame(root, tree.root());
+        assertEquals("root", root.getElement());
+        assertNull(tree.parent(root));
+        assertNull(tree.left(root));
+        assertNull(tree.right(root));
+        assertEquals(1, tree.size());
+    }
 }

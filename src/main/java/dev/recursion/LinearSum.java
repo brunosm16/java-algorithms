@@ -5,6 +5,6 @@ public class LinearSum {
         if(n == 0) {
             return 0;
         }
-        return linearSum(values, n) + values[n - 1];
+        return linearSum(values, n - 1) + values[n - 1];
     }
 }

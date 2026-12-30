@@ -48,7 +48,7 @@ class LinkedPositionalListTest {
         LinkedPositionalList<String> list = new LinkedPositionalList<>();
         Position<String> oldest = list.addFirst("oldest");
 
-        Position<String> middle = list.addFirst("newFirst");
+        Position<String> middle = list.addFirst("middle");
 
         assertEquals(2, list.size());
         assertFalse(list.isEmpty());

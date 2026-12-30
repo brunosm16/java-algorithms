@@ -118,7 +118,7 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
     }
 
     public Position<E> addRoot(E element) throws IllegalStateException {
-        if(isEmpty()) {
+        if (!isEmpty()) {
             throw new IllegalStateException("Tree is not empty, root cannot be added.");
         }
 
@@ -131,7 +131,7 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
     public Position<E> addLeft(Position<E> p, E element) throws IllegalStateException {
         Node<E> parent = validate(p);
 
-        if(parent.getLeft() != null) {
+        if (parent.getLeft() != null) {
             throw new IllegalStateException("Position p already has a left child");
         }
 
@@ -147,7 +147,7 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
     public Position<E> addRight(Position<E> p, E element) throws IllegalStateException {
         Node<E> parent = validate(p);
 
-        if(parent.getRight() != null) {
+        if (parent.getRight() != null) {
             throw new IllegalStateException("Position p already has a right child");
         }
 
@@ -173,24 +173,60 @@ public class LinkedBinaryTree<E> extends AbstractBinaryTree<E> {
     public void attach(LinkedBinaryTree<E> t1, LinkedBinaryTree<E> t2, Position<E> p) throws IllegalStateException {
         Node<E> parent = validate(p);
 
-        if(isInternal(parent)) {
+        if (isInternal(parent)) {
             throw new IllegalStateException("Node to attach must be a leaf.");
         }
 
         size += t1.size() + t2.size();
 
-        if(!t1.isEmpty()) {
+        if (!t1.isEmpty()) {
             t1.root.setParent(parent);
             parent.setLeft(t1.root);
             t1.root = null;
             t1.size = 0;
         }
 
-        if(!t2.isEmpty()) {
+        if (!t2.isEmpty()) {
             t2.root.setParent(parent);
             parent.setRight(t2.root);
             t2.root = null;
             t2.size = 0;
         }
+    }
+
+    public E remove(Position<E> p) throws IllegalStateException {
+        Node<E> node = validate(p);
+
+        if (numChildren(p) == 2) {
+            throw new IllegalStateException("Node has two children cannot be removed");
+        }
+
+        Node<E> firstChild = node.getLeft() != null ? node.getLeft() : node.getRight();
+
+        if (firstChild != null) {
+            firstChild.setParent(node.getParent());
+        }
+
+        if (node == root) {
+            root = firstChild;
+        } else {
+            Node<E> parent = node.getParent();
+
+            if (node == parent.getLeft()) {
+                parent.setLeft(firstChild);
+            } else {
+                parent.setRight(firstChild);
+            }
+        }
+
+        E removedElement = node.getElement();
+
+        node.setElement(null);
+        node.setParent(node);
+        node.setLeft(null);
+        node.setRight(null);
+        size--;
+
+        return removedElement;
     }
 }

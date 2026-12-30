@@ -16,6 +16,8 @@ public class LinkedPositionalList<E> implements PositionalList<E> {
 
         private Node<E> next;
 
+        private LinkedPositionalList<E> owner;
+
         private Node(E e, Node<E> p, Node<E> n) {
             element = e;
             prev = p;
@@ -78,6 +80,10 @@ public class LinkedPositionalList<E> implements PositionalList<E> {
             throw new IllegalArgumentException("Position no longer valid");
         }
 
+        if (node.owner != this) {
+            throw new IllegalArgumentException("Position belongs to another list");
+        }
+
         return node;
     }
 
@@ -92,6 +98,7 @@ public class LinkedPositionalList<E> implements PositionalList<E> {
 
     private Position<E> addBetween(E el, Node<E> prev, Node<E> next) {
         Node<E> newest = new Node<>(el, prev, next);
+        newest.owner = this;
 
         prev.setNext(newest);
         next.setPrev(newest);
@@ -178,6 +185,7 @@ public class LinkedPositionalList<E> implements PositionalList<E> {
         node.setElement(null);
         node.setPrev(null);
         node.setNext(null);
+        node.owner = null;
 
         return removed;
     }
@@ -261,7 +269,7 @@ public class LinkedPositionalList<E> implements PositionalList<E> {
             if (pivotEl > marker.getElement()) {
                 marker = pivot;
             } else {
-                Position<Integer> walk = list.first();
+                Position<Integer> walk = marker;
 
                 while (walk != list.first() && list.before(walk).getElement() > pivotEl) {
                     walk = list.before(walk);
